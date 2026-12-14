@@ -1,0 +1,71 @@
+% Tabelle LaTeX generate automaticamente da 03_notices_impact_and_exports.py
+
+
+% 1. Top 10 Nodi Critici
+\begin{tabular}{lrrrrrr}
+\toprule
+canonical_name & total_stop_events & avg_arr_delay & avg_dwell_delta & pct_cancelled_stops & betweenness & pagerank \\
+\midrule
+Brescia & 103889 & 4.4400 & 1.9440 & 1.7700 & 0.1954 & 0.0176 \\
+Milano Lambrate & 141259 & 3.4700 & 1.6280 & 2.8100 & 0.2254 & 0.0145 \\
+Milano Centrale & 217195 & 5.8600 & 2.5300 & 2.0900 & 0.2043 & 0.0145 \\
+Pavia & 95187 & 4.4200 & 2.1970 & 3.4900 & 0.2718 & 0.0144 \\
+Milano Rogoredo & 203334 & 3.5500 & 2.0540 & 3.7700 & 0.3885 & 0.0143 \\
+Monza & 135413 & 3.3900 & 1.7930 & 3.6800 & 0.2437 & 0.0120 \\
+Pioltello Limito & 90427 & 2.8800 & 1.6950 & 3.6600 & 0.0760 & 0.0100 \\
+Lodi & 65182 & 3.5000 & 2.0030 & 3.2900 & 0.1583 & 0.0098 \\
+Treviglio & 83745 & 1.6500 & 1.4530 & 3.9000 & 0.0454 & 0.0098 \\
+Rho Fiera Milano & 111277 & 3.9100 & 1.7170 & 2.8900 & 0.1452 & 0.0092 \\
+\bottomrule
+\end{tabular}
+
+
+
+% 2. Impatto Olimpiadi 2026
+\begin{tabular}{llrrrrrr}
+\toprule
+period & corridor_group & days & avg_daily_runs & mean_arr_delay & p90_arr_delay & disruption_pct & cancel_pct \\
+\midrule
+1_Pre_Olympics & Control_Commuter & 84 & 1797.99 & 2.50 & 8.01 & 19.69 & 3.25 \\
+1_Pre_Olympics & Olympic_Corridors & 84 & 273.86 & 2.55 & 7.29 & 16.92 & 3.35 \\
+2_Olympics & Control_Commuter & 15 & 2015.07 & 2.39 & 7.47 & 17.77 & 2.19 \\
+2_Olympics & Olympic_Corridors & 15 & 305.60 & 1.84 & 5.34 & 11.63 & 2.41 \\
+3_Paralympics & Control_Commuter & 10 & 1897.40 & 2.23 & 7.00 & 16.26 & 1.87 \\
+3_Paralympics & Olympic_Corridors & 10 & 286.10 & 1.17 & 4.42 & 8.00 & 1.71 \\
+4_Post_Olympics & Control_Commuter & 233 & 1879.02 & 2.59 & 7.78 & 18.46 & 2.99 \\
+4_Post_Olympics & Olympic_Corridors & 233 & 279.17 & 2.51 & 7.03 & 15.86 & 3.04 \\
+\bottomrule
+\end{tabular}
+
+
+
+% 3. Cox Proportional Hazards
+\begin{tabular}{lrrrr}
+\toprule
+covariate & coef & hazard_ratio & se_coef & p_value \\
+\midrule
+init_delay & -0.1469 & 0.8634 & 0.0022 & 0.0000 \\
+is_trenord_bin & -1.4828 & 0.2270 & 0.0197 & 0.0000 \\
+is_lp_bin & -0.0109 & 0.9891 & 0.0240 & 0.6493 \\
+is_olympics & 0.1680 & 1.1830 & 0.0380 & 0.0000 \\
+has_major_notice & -0.0594 & 0.9423 & 0.0186 & 0.0014 \\
+\bottomrule
+\end{tabular}
+
+
+
+% 4. Impatto Marginale Avvisi RFI/TI
+\begin{tabular}{lrrrrrrrr}
+\toprule
+event_type & days_active & delta_delay_min & delay_se & delay_p & delta_disruption_pct & disruption_p & delta_cancel_pct & cancel_p \\
+\midrule
+Sciopero ferroviario & 38 & 0.534 & 0.181 & 0.003 & 11.108 & 0.000 & 11.229 & 0.000 \\
+Investimento / Autorità giudiziaria & 110 & 0.158 & 0.098 & 0.105 & -0.044 & 0.952 & -0.131 & 0.850 \\
+Maltempo / Allerta meteo & 27 & 0.501 & 0.245 & 0.041 & 1.374 & 0.271 & -0.389 & 0.658 \\
+Guasto infrastruttura / RFI & 234 & 0.218 & 0.091 & 0.017 & 0.820 & 0.230 & 0.150 & 0.817 \\
+Forze dell'ordine / Emergenza bordo & 102 & 0.048 & 0.094 & 0.613 & 0.372 & 0.531 & -0.128 & 0.788 \\
+Lavori / Cantieri programmati & 346 & 0.233 & 0.244 & 0.340 & 1.009 & 0.528 & -0.438 & 0.751 \\
+Giorno festivo / Weekend & 109 & -1.025 & 0.092 & 0.000 & -4.936 & 0.000 & 0.037 & 0.960 \\
+\bottomrule
+\end{tabular}
+
